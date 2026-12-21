@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Wrench } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { business } from "@/config/business";
 import { PART_CATEGORIES } from "@/data/catalog";
 
 type PartCategory = (typeof PART_CATEGORIES)[number];
@@ -94,9 +93,10 @@ export default function CatalogSlider({ categories }: { categories: readonly Par
               <p className="mt-1.5 text-xs leading-5 text-slate-600">{category.items}</p>
               <p className="mt-2 text-xs font-black text-slate-950">Indicative range: {category.range}</p>
               <a
-                href={`${business.whatsapp}?text=${encodeURIComponent(`Hello Pandey Auto Centre, please check availability in ${category.name}.`)}`}
-                target="_blank"
-                rel="noreferrer"
+                href={`/?${new URLSearchParams({
+                  category: category.name,
+                  part: `Please check availability of: ${category.items}`,
+                }).toString()}#enquiry-form`}
                 className="mt-3 inline-flex w-full items-center justify-center rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-slate-800 transition hover:border-orange-500 hover:bg-orange-50 hover:text-orange-700"
               >
                 Check availability

@@ -128,7 +128,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-10 md:py-12">
+      <section id="enquiry-form" className="scroll-mt-24 py-10 md:py-12">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 lg:grid-cols-2">
           <div>
             <p className="text-xs font-black uppercase tracking-wider text-orange-600">Need a specific item?</p>

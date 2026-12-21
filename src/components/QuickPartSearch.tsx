@@ -2,7 +2,6 @@
 
 import { FormEvent, useState } from "react";
 import { MapPin, Search } from "lucide-react";
-import { business } from "@/config/business";
 
 const quickSearches = ["Engine parts", "Brake parts", "Batteries", "Scooter belts", "Engine oil"];
 
@@ -16,33 +15,30 @@ export default function QuickPartSearch() {
   const [error, setError] = useState("");
 
   function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
     const safePart = sanitize(part);
     const safeVehicle = sanitize(vehicle);
 
     if (safePart.length < 2) {
+      event.preventDefault();
       setError("Enter a part or category to check availability.");
       return;
     }
 
     setError("");
-    const message = [
-      "Hello Pandey Auto Centre, please check availability.",
-      `Part or category: ${safePart}`,
-      ...(safeVehicle ? [`Bike model: ${safeVehicle}`] : []),
-    ].join("\n");
-    window.open(`${business.whatsapp}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+    setPart(safePart);
+    setVehicle(safeVehicle);
   }
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-lg shadow-slate-900/5 sm:p-4">
-      <form onSubmit={submit} className="grid gap-2 sm:grid-cols-[1.3fr_1fr_auto]">
+      <form action="/#enquiry-form" method="get" onSubmit={submit} className="grid gap-2 sm:grid-cols-[1.3fr_1fr_auto]">
         <label className="flex min-w-0 items-center gap-3 rounded-xl border border-slate-200 px-3 py-3 focus-within:border-orange-500">
           <Search size={19} className="shrink-0 text-slate-500" aria-hidden="true" />
           <span className="sr-only">Part name or category</span>
           <input
             value={part}
             onChange={(event) => setPart(event.target.value)}
+            name="part"
             maxLength={100}
             placeholder="Search parts, e.g. Activa brake pads"
             className="min-w-0 flex-1 text-sm outline-none placeholder:text-slate-400"
@@ -54,6 +50,7 @@ export default function QuickPartSearch() {
           <input
             value={vehicle}
             onChange={(event) => setVehicle(event.target.value)}
+            name="model"
             maxLength={100}
             placeholder="Bike model (optional)"
             className="min-w-0 flex-1 text-sm outline-none placeholder:text-slate-400"

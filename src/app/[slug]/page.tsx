@@ -82,7 +82,12 @@ export default async function LocationPage({ params }: Props) {
           <p className="mt-5 max-w-3xl text-lg text-slate-600">{location.intro}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a href={`tel:${business.phones.primaryTel}`} className="rounded-lg bg-orange-600 px-5 py-3 font-black">Call Counter</a>
-            <a href={business.whatsapp} target="_blank" rel="noreferrer" className="rounded-lg bg-amber-400 px-5 py-3 font-black text-slate-950">WhatsApp Stock Check</a>
+            <a
+              href={`/?${new URLSearchParams({ part: `Stock availability request for ${location.name}` }).toString()}#enquiry-form`}
+              className="rounded-lg bg-amber-400 px-5 py-3 font-black text-slate-950"
+            >
+              Check availability
+            </a>
           </div>
         </div>
       </section>
